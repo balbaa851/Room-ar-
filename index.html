@@ -10,7 +10,7 @@ svg.ic{width:16px;height:16px;flex:none;display:block;fill:none;stroke:currentCo
 #room{position:fixed;inset:0;overflow:hidden;perspective:800px;perspective-origin:50% 47%;touch-action:none;isolation:isolate;background:#070910}#room:active{cursor:grabbing}#origin{position:absolute;left:50%;top:47%;width:0;height:0;transform-style:preserve-3d;will-change:transform}.part,.solid{position:absolute;left:0;top:0;transform-style:preserve-3d}.face3d{position:absolute;left:50%;top:50%;backface-visibility:hidden}.structure,.face3d,.detail,.scenery{pointer-events:none}.solid{pointer-events:none}
 #passthrough{display:none;position:fixed;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%;pointer-events:none;background:#081014}body[data-scene=camera] #passthrough,body[data-scene=fit] #passthrough{display:block}body[data-scene=camera] #room,body[data-scene=fit] #room{background:transparent}body:not([data-scene=studio]) #origin>:is(.scenery,.solid){display:none}body[data-scene=camera] #origin{display:none}body[data-scene=dark] #room{background:radial-gradient(ellipse at 48% 53%,#193237,#101a25 50%,#080c15 93%)}
 #layer{position:fixed;inset:0;pointer-events:none;z-index:1}
-.face{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:auto;isolation:isolate;border-radius:1.4em;background:linear-gradient(158deg,#39434b,#101820 38%,#05090e 82%,#2b343d);box-shadow:0 0 0 1px #5a6c74,0 0 0 .18em #0a1115,0 .55em .6em #000c,0 1.6em 2.6em #000a,0 0 4em var(--glow,#8fd8ff2e);transition:box-shadow .2s}
+.face{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:auto;isolation:isolate;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border-radius:1.4em;background:linear-gradient(158deg,#39434b,#101820 38%,#05090e 82%,#2b343d);box-shadow:0 0 0 1px #5a6c74,0 0 0 .18em #0a1115,0 .55em .6em #000c,0 1.6em 2.6em #000a,0 0 4em var(--glow,#8fd8ff2e);transition:box-shadow .2s}
 .face.selected{box-shadow:0 0 0 1px #b6f3d8,0 0 0 .22em #0a1115,0 .55em .6em #000c,0 1.6em 2.6em #000a,0 0 5em #a7f5d366}
 .face .glasspane{position:absolute;inset:.9em 1em 1.25em;border-radius:.55em;overflow:hidden;background:#060c14;box-shadow:inset 0 0 0 1px #0a1219,0 0 1.4em #0008}
 .face .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92;filter:saturate(1.05)}
@@ -24,13 +24,14 @@ svg.ic{width:16px;height:16px;flex:none;display:block;fill:none;stroke:currentCo
 .face .facebtn:hover{background:#e4002f}
 .face .facebtn.ghost:hover{background:#132a30}
 .face .facebtn.hidden{display:none}
-.face iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#050b10;display:block}
+.face iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#050b10;display:block;pointer-events:none}
 .face .badge{position:absolute;left:.7em;top:.7em;padding:.16em .55em;border-radius:1em;background:#04121ad9;border:1px solid #ffffff26;font-size:.7em;letter-spacing:.1em;text-transform:uppercase;color:#d6eee7}
 .face .stopbtn{position:absolute;right:.45em;top:.45em;width:1.9em;height:1.9em;border-radius:50%;border:1px solid #ffffff3d;background:#04121ad9;color:#eafff6;display:grid;place-items:center;padding:0;z-index:4}
 .face .stopbtn svg{width:1em;height:1em}
 .orbit-active .face,.orbit-active .face *{pointer-events:none!important}
 .placing .face,.placing .face *{pointer-events:none!important}.placing .face{opacity:.55}
 body[data-scene=camera] .face{border-radius:.9em;box-shadow:0 0 0 1px #566c6e,0 0 0 .2em #081012,0 .25em 0 .28em #3a4949,0 .8em 0 .1em #080d13,0 1.5em 2.4em .4em #04070bbe,0 0 3em var(--glow,#adefff4a)}
+body[data-scene=camera] .face.selected{border-radius:.9em;box-shadow:0 0 0 2px #a7f5d3,0 0 0 .3em #081012,0 .25em 0 .3em #3a4949,0 .8em 0 .1em #080d13,0 1.5em 2.4em .4em #04070bbe,0 0 4em #a7f5d3a8}
 #hud{position:fixed;inset:0;z-index:10;pointer-events:none}.header{position:absolute;top:max(12px,env(safe-area-inset-top));inset-inline:20px;display:flex;gap:12px;align-items:center;justify-content:space-between}.header>*{pointer-events:auto}.brand{display:flex;align-items:center;gap:10px}.brand .brandicon{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;border:1px solid #91cdbd70;background:#a0f3d520;color:#bbffe1;box-shadow:0 0 25px #83ffcc14}.brand .brandicon svg{width:24px;height:24px}.brand strong{display:block;font-size:22px;letter-spacing:-.06em;line-height:1}.brand .uppercase{display:block;margin-top:4px;color:#afc6c1;font-size:8.5px}.statusbar{display:flex;align-items:center;gap:6px}.status{white-space:nowrap;border-radius:100px;padding:0 10px;min-height:32px;display:flex;align-items:center;gap:7px;font-size:11px;font-weight:650;color:#d4e4df}.dot{width:6px;height:6px;display:block;border-radius:50%;background:#a7f5d3;box-shadow:0 0 10px #a7f5d388}
 .dock{position:absolute;left:50%;bottom:max(13px,env(safe-area-inset-bottom));transform:translateX(-50%);border-radius:17px;padding:6px;display:flex;align-items:center;gap:5px;pointer-events:auto;max-width:calc(100vw - 12px);width:max-content}.dock .button{min-height:42px}.dock div.split{width:1px;height:24px;background:var(--outline);margin:0 2px}.dock .dock-icon{padding:0;width:42px}.dock .count{font-size:9px;letter-spacing:.06em;color:#a5c9bb;min-width:8px;text-align:center}
 .camera-tools{pointer-events:auto;position:absolute;left:50%;bottom:calc(max(13px,env(safe-area-inset-bottom)) + 62px);transform:translateX(-50%);display:flex;gap:5px;border-radius:15px;padding:5px;width:max-content;max-width:calc(100% - 12px)}.camera-tools .button{min-height:42px}.camera-tools #cam-lock[aria-pressed=true]{background:#fbe1b02c;border-color:#ffdf89a1;color:#ffe9bf}
@@ -49,7 +50,20 @@ details#search-opts{border-top:1px solid var(--outline);border-bottom:1px solid 
 .divider{height:1px;background:var(--outline);margin:11px 0 9px}
 .size-line{display:grid;grid-template-columns:1fr 1fr;gap:6px}.size-line label{display:flex;align-items:center;gap:4px;white-space:nowrap;font-size:11px;color:#d0e5dc;background:#070e14;border:1px solid #9ec5c359;border-radius:9px;min-height:42px;padding:0 5px}.size-line input{width:100%;min-width:0;color:#e4fff2;background:#ffffff0e;border:1px solid #e4fff229;border-radius:5px;padding:3px 1px;font-size:12px;text-align:right;min-height:26px}.size-readout{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:6px}.size-readout output{color:#c5e3da;font-size:11px}.size-readout button{min-height:34px!important;font-size:10px}
 .nudge-title{font-size:11px;font-weight:700;color:#dcfff0;margin:10px 0 5px}.nudge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.nudge-grid .button{min-height:37px;padding:0 3px;font-size:10px}
-.list{display:grid;gap:6px;margin-top:6px}.screenrow{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:8px;border-radius:11px;border:1px solid #ffffff14;background:#ffffff06}.screenrow .n{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#9fbab2}.screenrow .t{font-size:12.5px;font-weight:640;margin-top:2px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}.screenrow .d{font-size:10px;color:#9fb6b1;margin-top:1px}
+.list{display:grid;gap:6px;margin-top:6px}.screenrow{display:grid;gap:5px;padding:9px;border-radius:11px;border:1px solid #ffffff14;background:#ffffff06}
+.srowhead{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}.srowhead .button{min-height:34px;font-size:11px;padding:0 10px}
+.screenrow .n{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#9fbab2}.screenrow .t{font-size:12.5px;font-weight:640;margin-top:2px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}.screenrow .d{font-size:10px;color:#9fb6b1;margin-top:1px}
+.sl{display:grid;grid-template-columns:12px 1fr 58px;gap:6px;align-items:center;font-size:10px;color:#a9c3bd}
+.sl input[type=range]{width:100%;height:30px;margin:0;accent-color:#a7f5d3;background:transparent}
+.sl output{text-align:right;font-size:10.5px;color:#dff6ee;font-variant-numeric:tabular-nums}
+.face .sizehud{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;pointer-events:none;background:#04121aeb;border:1px solid #a7f5d380;border-radius:.55em;padding:.45em .85em;font-size:.92em;font-weight:650;color:#eafff6;white-space:nowrap;box-shadow:0 .4em 1.2em #000a}
+.watch{position:fixed;inset:0;z-index:70;background:#04080c;display:grid;grid-template-rows:auto 1fr auto;gap:10px;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
+.watch header,.watch footer{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.watch h2{font:400 20px/1.15 Georgia,serif;margin:2px 0 0;letter-spacing:-.02em;max-width:min(70vw,520px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.watch footer span{font-size:11px;color:#a9c3bd;line-height:1.35;max-width:58%}
+#watch-slot{position:relative;background:#000;border-radius:10px;overflow:hidden;display:grid;place-items:center;min-height:0}
+#watch-slot iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:auto;background:#000}
+.watching #hud{display:none}
 .notice{pointer-events:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(13px,env(safe-area-inset-bottom)) + 66px);z-index:60;max-width:min(420px,calc(100vw - 20px));padding:9px 13px;border-radius:11px;background:#0d1c22f2;border:1px solid #a7f5d34d;color:#e6fff6;font-size:12px;line-height:1.35;box-shadow:0 10px 30px #000a}.notice.warn{border-color:#ffb4a880;background:#2a1512f2;color:#ffe7e1}
 .camera-on .notice{bottom:calc(max(13px,env(safe-area-inset-bottom)) + 120px)}
 body.sheet-open .notice{top:calc(max(12px,env(safe-area-inset-top)) + 56px);bottom:auto}
@@ -85,7 +99,7 @@ body.has-screens .empty{display:none}
 <div class="results" id="search-results" hidden></div>
 <details id="search-opts"><summary>Search settings</summary><p id="search-note">Free search asks community YouTube mirrors. They work, but they come and go. A free YouTube Data API key makes search dependable.</p><label for="api-key">YouTube Data API key (optional)</label><input id="api-key" type="text" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="Paste a key to make search reliable"><div class="row"><button class="button" id="save-key" type="button">Save key</button><button class="button" id="clear-key" type="button">Clear</button><a class="button alt" id="open-yt-search" target="_blank" rel="noopener">YouTube search ↗</a></div></details>
 <div class="nowline"><span class="uppercase">On this screen</span><b id="now-title">Nothing yet</b></div>
-<div class="row"><button class="button" id="stop-video" type="button">Stop</button><a class="button alt" id="open-video" target="_blank" rel="noopener">Open on YouTube ↗</a></div>
+<div class="row"><button class="button" id="stop-video" type="button">Stop</button><button class="button" id="player-view" type="button">Player view</button><a class="button alt" id="open-video" target="_blank" rel="noopener">Open on YouTube ↗</a></div>
 <div class="divider"></div>
 <div class="size-line"><label>Width <input id="width-in" type="number" inputmode="decimal" step="0.1" min="2" max="400" aria-label="Screen width in inches"> in</label><label>Height <input id="height-in" type="number" inputmode="decimal" step="0.1" min="2" max="400" aria-label="Screen height in inches"> in</label></div>
 <div class="size-readout"><output id="dimension-copy"></output><button type="button" class="button" id="reset-size">Reset size</button></div>
@@ -103,11 +117,16 @@ body.has-screens .empty{display:none}
 <header><div><span class="uppercase">How it works</span><h2 id="help-title">Help</h2></div><button class="button icon-only" type="button" data-close aria-label="Close"><span class="glyph" data-icon="close"></span></button></header>
 <p><b>Add a screen.</b> Tap Screen, aim at the wall, set the rough distance and tap Place here. Each screen is placed on its own and can be any size up to 400 inches wide or tall.</p>
 <p><b>Find a video.</b> Tap the screen, type what you want, and pick a result. It plays in that screen. Only one plays at a time: the rest hold their thumbnail, so many screens stay light.</p>
-<p><b>Adjust.</b> Open a screen for its width, height, nudges and Remove. Sizes and placements save in this browser.</p>
+<p><b>Arrange them.</b> Drag a screen with one finger to slide it across the wall or up and down. Pinch it with two fingers to resize: mostly sideways changes width, mostly up and down changes height, diagonal changes both, with the live size shown on the screen. Dragging empty space still looks around.</p><p><b>Fine tuning.</b> Tap a screen for its width and height boxes, nudge buttons, Player view and Remove. The Screens list has a slider for width and height on every row. Sizes and positions save in this browser.</p>
 <p><b>Your room.</b> Start the camera in Chrome over HTTPS. Screens follow your phone's rotation, not physical walls, so sizes and distance are estimates. Aim in the same starting direction when you reopen, and tap Recenter if the room has drifted.</p>
 <div class="row"><button class="button" id="studio-mode" type="button">Virtual studio</button><button class="button" id="motion-enable" type="button">Enable motion</button></div>
 <div class="row"><button class="button alt" id="reset-all" type="button">Reset everything</button></div>
 </section>
+<div class="watch" id="watch" hidden aria-label="Player view">
+<header><div><span class="uppercase">Player view</span><h2 id="watch-title">Video</h2></div><button class="button major" id="watch-back" type="button">Back to room</button></header>
+<div id="watch-slot"></div>
+<footer><span>Play, pause and seek work here. In the room, a tap on any screen opens its settings.</span><a class="button alt" id="watch-ext" target="_blank" rel="noopener">Open on YouTube ↗</a></footer>
+</div>
 <div class="notice" id="toast" role="status" aria-live="polite" hidden></div>
 <script>
 'use strict';
@@ -147,14 +166,14 @@ function newScreen(base,wIn,hIn){
   return s;
 }
 function faceOf(s){return s.el&&s.el.face}
-function place(s){
+function geom(s){
   s.x=s.base.x+s.nx; s.y=s.base.y+s.ny; s.z=s.base.z+s.nz; s.a=s.base.a+s.na;
   s.w=Math.max(1,s.wIn*IN); s.h=Math.max(1,s.hIn*IN);
   const f=s.el.face;
   f.style.width=s.w+'px'; f.style.height=s.h+'px'; f.style.fontSize=clamp(s.w/30,9,60)+'px';
   f.style.setProperty('--glow',s.video?'#9fe3ff33':'#7fa9ff1a');
-  buildFace(s);
 }
+function place(s){geom(s);buildFace(s)}
 function buildFace(s){
   const f=s.el.face, has=!!s.video, live=(active===s.uid);
   f.classList.toggle('selected',chosen===s.uid);
@@ -171,6 +190,33 @@ function buildFace(s){
   s.el.stop.hidden=!live;
   s.el.badge.textContent='Screen '+(screens.indexOf(s)+1);
 }
+const fp=new Map(); let resizing=null;
+function twoFor(uid){const out=[];for(const [id,p] of fp)if(p.uid===uid)out.push({id,x:p.x,y:p.y});return out}
+function sizeHud(s){
+  const el=s.el&&s.el.sizehud;if(!el)return;
+  const k=Math.max(.05,s.el.face.getBoundingClientRect().width/s.w);
+  el.style.fontSize=clamp(13/k,8,s.w*.055)+'px';
+  el.textContent=(+s.wIn.toFixed(1))+' in wide × '+(+s.hIn.toFixed(1))+' in tall';
+  el.hidden=false;clearTimeout(s.hudTimer);s.hudTimer=setTimeout(()=>{el.hidden=true},1700);
+}
+function startResize(s){
+  const pts=twoFor(s.uid);if(pts.length<2)return;
+  resizing={uid:s.uid,a:pts[0].id,b:pts[1].id,dx0:Math.abs(pts[0].x-pts[1].x),dy0:Math.abs(pts[0].y-pts[1].y),w0:s.wIn,h0:s.hIn};
+  s.noTap=performance.now()+700;
+  chosen=s.uid;for(const o of screens)buildFace(o);
+}
+function moveResize(s){
+  const pts=twoFor(s.uid);if(pts.length<2||!resizing)return;
+  const dx=Math.abs(pts[0].x-pts[1].x),dy=Math.abs(pts[0].y-pts[1].y);
+  const ax=resizing.dx0>=24,ay=resizing.dy0>=24;
+  const rx=ax?Math.max(.05,dx/resizing.dx0):1,ry=ay?Math.max(.05,dy/resizing.dy0):1;
+  const lx=Math.abs(Math.log(rx)),ly=Math.abs(Math.log(ry));
+  let ux=ax,uy=ay;
+  if(ax&&ay){if(lx>ly*1.35)uy=false;else if(ly>lx*1.35)ux=false}
+  if(ux)s.wIn=clamp(+(resizing.w0*rx).toFixed(1),MIN_IN,MAX_IN);
+  if(uy)s.hIn=clamp(+(resizing.h0*ry).toFixed(1),MIN_IN,MAX_IN);
+  geom(s);sizeHud(s);frame();
+}
 function createEl(s){
   const f=node('div','face'); f.dataset.uid=s.uid;
   const pane=node('div','glasspane');
@@ -178,15 +224,55 @@ function createEl(s){
   const veil=node('div','veil'); const cap=node('div','caption'); const tb=node('b'); const cs=node('span');
   cap.append(tb,cs);
   const btn=node('button','facebtn'); btn.type='button';
+  const sizehud=node('div','sizehud'); sizehud.hidden=true;
   pane.append(img,veil,cap,btn);
   const badge=node('button','badge'); badge.type='button'; badge.title='Screen options';
   const stop=node('button','stopbtn'); stop.type='button'; stop.setAttribute('aria-label','Stop video'); stop.innerHTML=glyph('stop'); stop.hidden=true;
-  f.append(pane,badge,stop);
-  s.el={face:f,img,veil,cap,tb,cs,btn,badge,stop};
+  f.append(pane,badge,stop,sizehud);
+  s.el={face:f,img,veil,cap,tb,cs,btn,badge,stop,sizehud};
   btn.addEventListener('click',e=>{e.stopPropagation();hasVideo(s)&&active!==s.uid?play(s):openScreen(s)});
   badge.addEventListener('click',e=>{e.stopPropagation();openScreen(s)});
   stop.addEventListener('click',e=>{e.stopPropagation();stopVideo(s)});
-  f.addEventListener('click',e=>{if(e.target.closest('iframe'))return;openScreen(s)});
+  f.addEventListener('click',e=>{
+    if(e.target.closest('iframe'))return;
+    if(performance.now()<(s.noTap||0))return;
+    openScreen(s);
+  });
+  let drag=null;
+  f.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='mouse'&&e.button!==0)return;
+    try{f.setPointerCapture(e.pointerId)}catch{}
+    fp.set(e.pointerId,{uid:s.uid,x:e.clientX,y:e.clientY});
+    const n=twoFor(s.uid).length;
+    if(n===1){
+      drag={id:e.pointerId,x:e.clientX,y:e.clientY,bx:s.base.x,by:s.base.y,bz:s.base.z,moved:false};
+      chosen=s.uid;for(const o of screens)buildFace(o);
+    }else if(n===2){drag=null;startResize(s)}
+  });
+  f.addEventListener('pointermove',e=>{
+    const p=fp.get(e.pointerId);if(!p)return;
+    p.x=e.clientX;p.y=e.clientY;
+    if(resizing&&resizing.uid===s.uid&&twoFor(s.uid).length>=2){moveResize(s);return}
+    if(drag&&drag.id===e.pointerId){
+      const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+      if(!drag.moved){if(Math.hypot(dx,dy)<7)return;drag.moved=true}
+      const rect=f.getBoundingClientRect(),k=Math.max(.04,rect.width/s.w);
+      const a=s.a*DEG,c=Math.cos(a),sn=Math.sin(a);
+      s.base.x=drag.bx+(dx/k)*c;
+      s.base.z=drag.bz-(dx/k)*sn;
+      s.base.y=drag.by+dy/k;
+      geom(s);frame();
+    }
+  });
+  const end=e=>{
+    fp.delete(e.pointerId);
+    if(drag&&drag.id===e.pointerId){
+      if(drag.moved){s.noTap=performance.now()+500;save();syncSheet()}
+      drag=null;
+    }
+    if(resizing&&resizing.uid===s.uid&&twoFor(s.uid).length<2){resizing=null;save();syncSheet()}
+  };
+  for(const t of['pointerup','pointercancel','lostpointercapture'])f.addEventListener(t,end);
   layer.append(f);
   place(s);
 }
@@ -392,7 +478,25 @@ function stopCamera(){
 }
 
 // ---------- one player at a time ----------
-function killIframe(s){if(s.iframe){s.iframe.remove();s.iframe=null}}
+let watching='';
+function atomicMove(parent,child){if(typeof parent.moveBefore==='function'){try{parent.moveBefore(child,null);return}catch{}}parent.appendChild(child)}
+function openWatch(s){
+  if(!s||!s.video)return;
+  if(active!==s.uid)play(s);
+  watching=s.uid;
+  $('watch-title').textContent=s.title||'YouTube video';
+  $('watch-ext').href='https://www.youtube.com/watch?v='+s.video;
+  closeSheets();
+  if(s.iframe)atomicMove($('watch-slot'),s.iframe);
+  $('watch').hidden=false;document.body.classList.add('watching');
+  try{$('watch-back').focus({preventScroll:true})}catch{}
+}
+function closeWatch(){
+  const s=screens.find(x=>x.uid===watching);watching='';
+  $('watch').hidden=true;document.body.classList.remove('watching');
+  if(s&&s.iframe)atomicMove(s.el.face.querySelector('.glasspane'),s.iframe);
+}
+function killIframe(s){if(watching===s.uid)closeWatch();if(s.iframe){s.iframe.remove();s.iframe=null}}
 function stopVideo(s,silent){
   killIframe(s);
   if(active===s.uid)active='';
@@ -400,6 +504,7 @@ function stopVideo(s,silent){
 }
 function play(s){
   if(!s.video)return;
+  if(watching&&watching!==s.uid)closeWatch();
   for(const o of screens){if(o!==s)killIframe(o)}
   active=s.uid;
   killIframe(s);
@@ -574,17 +679,38 @@ function openScreen(s){
   if(!s.video){const i=$('search-input');i.value='';setTimeout(()=>{try{i.focus({preventScroll:true})}catch{}},80)}
   frame();
 }
+function sliderFor(s,axis){
+  const wrap=node('label','sl'),tag=node('span'),inp=node('input'),out=node('output');
+  tag.textContent=axis==='w'?'W':'H';
+  inp.type='range';inp.min='2';inp.max='400';inp.step='1';inp.value=String(Math.round(axis==='w'?s.wIn:s.hIn));
+  inp.setAttribute('aria-label','Screen '+(screens.indexOf(s)+1)+' '+(axis==='w'?'width':'height')+' in inches');
+  out.textContent=Math.round(axis==='w'?s.wIn:s.hIn)+' in';
+  const rowOf=()=>wrap.closest('.screenrow');
+  inp.addEventListener('input',()=>{
+    const v=clamp(+inp.value,MIN_IN,MAX_IN);
+    if(axis==='w')s.wIn=v;else s.hIn=v;
+    out.textContent=Math.round(v)+' in';
+    chosen=s.uid;geom(s);frame();
+    const d=rowOf()&&rowOf().querySelector('.d');
+    if(d)d.textContent=Math.round(s.wIn)+' × '+Math.round(s.hIn)+' in';
+  });
+  inp.addEventListener('change',()=>{save();syncSheet()});
+  wrap.append(tag,inp,out);
+  return wrap;
+}
 function renderList(){
   const box=$('screen-list');box.innerHTML='';
   screens.forEach((s,i)=>{
-    const row=node('div','screenrow'),d=node('div'),n=node('div','n'),t=node('div','t'),m=node('div','d');
+    const row=node('div','screenrow'),head=node('div','srowhead'),d=node('div'),n=node('div','n'),t=node('div','t'),m=node('div','d');
     n.textContent='Screen '+(i+1);
     t.textContent=s.video?(s.title||'YouTube video'):'No video yet';
-    m.textContent=(+s.wIn.toFixed(0))+' × '+(+s.hIn.toFixed(0))+' in';
+    m.textContent=Math.round(s.wIn)+' × '+Math.round(s.hIn)+' in';
     d.append(n,t,m);
     const b=node('button','button');b.type='button';b.textContent='Open';
     b.addEventListener('click',()=>openScreen(s));
-    row.append(d,b);box.append(row);
+    head.append(d,b);
+    row.append(head,sliderFor(s,'w'),sliderFor(s,'h'));
+    box.append(row);
   });
   $('list-empty').hidden=!!screens.length;
 }
@@ -710,6 +836,8 @@ $('clear-key').addEventListener('click',()=>{
   try{localStorage.removeItem(KEY_STORE)}catch{}
   $('api-key').value='';syncSheet();toast('Key cleared. Search uses free mirrors again.');
 });
+$('player-view').addEventListener('click',()=>{const s=sel();if(s)openWatch(s)});
+$('watch-back').addEventListener('click',()=>{closeWatch();toast('Back in the room. Drag a screen to move it, pinch to resize.')});
 $('stop-video').addEventListener('click',()=>{const s=sel();if(!s)return;stopVideo(s);syncSheet();toast('Stopped. The screen keeps its thumbnail.')});
 function changeSize(axis,control){
   const s=sel();if(!s)return;
@@ -813,6 +941,7 @@ for(const type of['pointerup','pointercancel','lostpointercapture'])room.addEven
 room.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(clamp(e.deltaY,-360,360)*.0012))},{passive:false});
 window.addEventListener('keydown',e=>{
   if(e.key==='Escape'){
+    if(watching){closeWatch();return}
     if(openSheet){closeSheets();return}
     if(placing){cancelPlacement();return}
     overview();return
